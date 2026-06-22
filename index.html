@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCosTalk - Evcil Hayvanınızın Yapay Zeka Sesi</title>
+    <style>
+        :root {
+            --bg-color: #06040f;
+            --card-bg: #110b29;
+            --primary: #9d4edd;
+            --secondary: #00f2fe;
+            --accent: #ff007f;
+            --text: #ffffff;
+            --text-muted: #8c82b1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(6, 4, 15, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            padding: 160px 8% 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 90vh;
+        }
+
+        .hero-text { max-width: 50%; }
+
+        .hero-text h1 {
+            font-size: 54px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(157, 78, 221, 0.4);
+            transition: 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.6);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 24px;
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7), inset 0 0 20px rgba(157, 78, 221, 0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .simulator-title {
+            font-size: 14px;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .char-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .char-btn {
+            background: #1d153e;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .char-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        .pet-display {
+            background: #090518;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .pet-avatar {
+            font-size: 70px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .bubble {
+            background: #1c143a;
+            padding: 18px;
+            border-radius: 16px;
+            margin: 20px 0;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            border-left: 5px solid var(--secondary);
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .sim-btn {
+            background: linear-gradient(135deg, #1c143a, #110b29);
+            border: 1px solid var(--primary);
+            color: #e0d9ff;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
+            width: 85%;
+        }
+
+        .sim-btn:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--secondary);
+            transform: scale(1.02);
+        }
+
+        .features { padding: 90px 8%; text-align: center; }
+        .features h2 { font-size: 36px; margin-bottom: 50px; font-weight: 800; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: 0.3s ease;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--secondary); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.1); }
+        .card h3 { margin: 20px 0 12px 0; color: var(--secondary); font-size: 20px; }
+        .card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+
+        .patent-section {
+            padding: 100px 8%;
+            background: #0a061c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(157, 78, 221, 0.1);
+        }
+        .patent-text { max-width: 55%; }
+        .patent-text h2 { font-size: 38px; margin-bottom: 25px; font-weight: 800; }
+        .patent-badge {
+            display: inline-block;
+            background: rgba(255, 0, 127, 0.1);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Kurucu Şeyma Coş İmza Kartı Tasarımı */
+        .creator-section {
+            display: flex;
+            justify-content: center;
+            padding: 40px 8%;
+            background: linear-gradient(180deg, #0a061c, var(--bg-color));
+        }
+        .creator-badge {
+            background: rgba(157, 78, 221, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.1);
+            line-height: 1.6;
+        }
+        .creator-badge span {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(6, 4, 15, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 450px;
+            width: 90%;
+            border: 2px solid var(--secondary);
+            text-align: center;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 24px; color: var(--text-muted);
+            cursor: pointer;
+        }
+        .modal input {
+            width: 100%; padding: 12px 20px;
+            margin: 15px 0; border-radius: 25px;
+            border: 1px solid var(--primary);
+            background: #090518; color: white;
+            font-size: 16px; outline: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PetCosTalk</div>
+        <div class="nav-links">
+            <a href="#ozellikler">Teknoloji</a>
+            <a href="#patent">Patent & Donanım</a>
+            <a href="javascript:void(0)" onclick="openModal()" class="btn" style="padding: 10px 22px; font-size: 13px;">Beta Kayıt</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Onların Sesi <span>Yapar Zeka</span> İle Canlanıyor!</h1>
+            <p>PetCosTalk, gelişmiş derin öğrenme sistemleri kullanarak kedi ve köpeklerin ses frekanslarını saniyeler içinde analiz eder. Butonları test et, yapay zekanın sesli çevirisini canlı olarak dinle kanka!</p>
+            <button onclick="openModal()" class="btn">Erken Erişime Katıl 🚀</button>
+        </div>
+
+        <div class="hero-image">
+            <div class="simulator-title">🎛️ PetCosTalk Canlı Çeviri Konsolu</div>
+            
+            <div class="char-selector">
+                <button class="char-btn active" id="btn-firlama" onclick="setChar('firlama')">🤪 Fırlama Modu</button>
+                <button class="char-btn" id="btn-agir" onclick="setChar('agir')">👑 Ağır Abi Modu</button>
+            </div>
+
+            <div class="pet-display">
+                <div class="pet-avatar" id="pet-pic">🐱</div>
+                <div style="font-weight: 700; font-size: 18px;" id="pet-name">Duman (Kedi)</div>
+            </div>
+
+            <div class="bubble" id="translation-output">
+                Sol üstten modu seç, aşağıdaki ses komutuna bas ve hoparlörünü aç kanka!
+            </div>
+            
+            <button class="sim-btn" onclick="translatePet('miyav1')">🔊 Miyavlama Frekansı 1 (Kısa)</button>
+            <button class="sim-btn" onclick="translatePet('miyav2')">🔊 Miyavlama Frekansı 2 (Derin)</button>
+            <button class="sim-btn" onclick="translatePet('toggle')" style="border-color: var(--accent); color: var(--accent);">🔄 Hayvan Türünü Değiştir (Kedi/Köpek)</button>
+        </div>
+    </section>
+
+    <section class="features" id="ozellikler">
+        <h2>PetCosTalk Core Teknolojisi</h2>
+        <div class="grid">
+            <div class="card">
+                <div style="font-size: 40px;">🛸</div>
+                <h3>Ses Spektrum Analizi</h3>
+                <p>Hayvanın çıkardığı ses dalgalarını gerçek zamanlı olarak milisaniyelere böler ve insan kulağının kaçırdığı mikro frekansları yakalar.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 40px;">🎙️</div>
+                <h3>Anlık Ses Sentezi</h3>
+                <p>Geliştirdiğimiz entegre ses modülü, tespit edilen duyguyu seçilen tonlama karakterine göre esnek ve doğal konuşmaya çevirir.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 40px;">🛡️</div>
+                <h3>Patentli Algoritma</h3>
+                <p>Biyometrik verileri büyük dil modelleri mimarisine bağlayan akıllı süreç mekanizması, projenin yasal tescil altyapısını oluşturur.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="patent-section" id="patent">
+        <div class="patent-text">
+            <div class="patent-badge">RESMİ YASAL TESCİL VE TEKNOLOJİ ALTYAPISI</div>
+            <h2>Fiziki Akıllı Tasma Entegrasyonu</h2>
+            <p style="color: var(--text-muted); line-height: 1.7; font-size: 16px;">PetCosTalk sadece bir yazılımdan ibaret değildir. Türk Patent standartlarına uygun olarak tasarlanan akıllı boyun tasması donanımı; gırtlak mikrofonu ve ivmeölçer sensörleri sayesinde evcil hayvanınızın hareket ve ses verisini tek merkezde birleştirerek bulut sunucularımıza iletir.</p>
+        </div>
+        <div style="font-size: 110px; filter: drop-shadow(0 0 25px var(--accent));">📡</div>
+    </section>
+
+    <div class="creator-section">
+        <div class="creator-badge">
+            🚀 Bu Web Sitesi <span>Şeyma COŞ (BAYIK)</span> Tarafından Kurulmuştur. Sürekli Gelişmekte, Sevgiyle Geliştirilmektedir! 🐾
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 style="color: var(--secondary); margin-bottom: 10px;">PetCosTalk Beta Kulübü</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Projeyi ilk test edenlerden biri ol ve lansmana özel akıllı tasmayı kap!</p>
+            <form onsubmit="handleSubmit(event)">
+                <input type="text" placeholder="Adın Soyadın" required>
+                <input type="email" placeholder="E-posta Adresin" required>
+                <button type="submit" class="btn" style="width: 100%;">Listeye Adımı Yazdır 🎯</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PetCosTalk Project. Tüm Hakları Saklıdır. | Antalya, Türkiye</p>
+    </footer>
+
+    <script>
+        let currentPet = 'kedi';
+        let currentBox = 'firlama';
+
+        function setChar(mode) {
+            currentBox = mode;
+            document.getElementById('btn-firlama').classList.remove('active');
+            document.getElementById('btn-agir').classList.remove('active');
+            if(mode === 'firlama') {
+                document.getElementById('btn-firlama').classList.add('active');
+            } else {
+                document.getElementById('btn-agir').classList.add('active');
+            }
+        }
+
+        function translatePet(type) {
+            const output = document.getElementById('translation-output');
+            const petPic = document.getElementById('pet-pic');
+            const petName = document.getElementById('pet-name');
+            let textToSpeak = "";
+
+            if (type === 'toggle') {
+                if(currentPet === 'kedi') {
+                    currentPet = 'kopek';
+                    petPic.innerText = "🐶";
+                    petName.innerText = "Çakıl (Köpek)";
+                    output.innerText = "🐶 Köpek moduna geçildi! Ses frekansları güncellendi.";
+                } else {
+                    currentPet = 'kedi';
+                    petPic.innerText = "🐱";
+                    petName.innerText = "Duman (Kedi)";
+                    output.innerText = "🐱 Kedi moduna geçildi! Ses frekansları güncellendi.";
+                }
+                return;
+            }
+
+            if (currentPet === 'kedi') {
+                if (type === 'miyav1') {
+                    textToSpeak = currentBox === 'firlama' 
+                        ? "Eee, yüzümüze bakan yok bakıyorum? İki dakika sev de kendimize gelelim kanka!" 
+                        : "Bana gösterdiğin ilgisizliğin farkındayım. Lütfen asabımı bozmadan beni hemen sev.";
+                } else if (type === 'miyav2') {
+                    textToSpeak = currentBox === 'firlama' 
+                        ? "Kanka valla durumlar yaş, mama kabı bomboş kalmış acil takviye lazım!" 
+                        : "Beslenme saatim çoktan geçti. Derhal mama kaplarını doldurmanı talep ediyorum.";
+                }
+            } else {
+                if (type === 'miyav1') {
+                    textToSpeak = currentBox === 'firlama' 
+                        ? "Kanka kapının önünde ağaç oldum ya! Hadi iki dakika dışarı çıkıp piyasa yapalım!" 
+                        : "Dışarı çıkma vaktimiz geldi. Bürokrasiyi bırakalım ve yürüyüşe başlayalım.";
+                } else if (type === 'miyav2') {
+                    textToSpeak = currentBox === 'firlama' 
+                        ? "O elindeki eti benimle paylaşmazsan çok büyük kırılırım kanka, bilesin!" 
+                        : "Yediğin yiyeceğin kokusu buraya kadar geliyor. Paylaşman her iki taraf için de rasyonel olur.";
+                }
+            }
+
+            output.innerText = "💬 " + textToSpeak;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                let utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'tr-TR';
+                if(currentBox === 'firlama') {
+                    utterance.rate = 1.1;
+                    utterance.pitch = 1.2;
+                } else {
+                    utterance.rate = 0.85;
+                    utterance.pitch = 0.8;
+                }
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function openModal() { document.getElementById('registerModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('registerModal').style.display = 'none'; }
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("Harika kanka! Kaydın PetCosTalk sistemine başarıyla eklendi. Patent süreçleri biter bitmez ilk kodlar ve tasarımlar e-postana gelecek! 🚀");
+            closeModal();
+        }
+    </script>
+</body>
+</html>
